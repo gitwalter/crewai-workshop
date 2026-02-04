@@ -1,0 +1,132 @@
+# CrewAI Multi-Agent Workshop
+
+> Learning project for the Cursor Agent Factory L5 Workshop
+> **Workshops**: L5 CrewAI Multi-Agent Systems
+
+## Project Context
+
+This is a **learning workshop** covering CrewAI multi-agent systems:
+- **CrewAI** (0.50+): Multi-agent orchestration framework
+- **Agents**: Role-based autonomous units
+- **Tasks**: Work units with dependencies
+- **Crews**: Teams of collaborating agents
+- **Flows**: State management for complex workflows
+
+## Technology Stack
+
+| Component | Version | Purpose |
+|-----------|---------|---------|
+| Python | 3.10+ | Runtime |
+| CrewAI | 0.50+ | Multi-agent framework |
+| crewai-tools | 0.8+ | Built-in tools |
+| OpenAI | GPT-4o | Default LLM provider |
+| Pydantic | 2.0+ | Data validation |
+
+## Learning Objectives
+
+By completing this workshop, you will:
+
+1. **Agents** - Define specialized agents with roles, goals, backstories
+2. **Tasks** - Create tasks with dependencies and expected outputs
+3. **Crews** - Orchestrate sequential and hierarchical crews
+4. **Flows** - Implement state management with conditional routing
+5. **Production** - Apply best practices for reliable systems
+
+## Core Principles
+
+### Code Quality
+- Always use type hints for function parameters and returns
+- Use Google-style docstrings for all public functions
+- Use Pydantic models for structured data
+- Add proper error handling with try-except
+
+### Agent Patterns
+- Define clear, specific roles for each agent
+- Write detailed backstories that guide behavior
+- Set `max_iter` to prevent infinite loops (typically 3-5)
+- Use `memory=True` when context matters
+- Choose tools relevant to agent's role
+
+### Task Patterns
+- Write clear, actionable task descriptions
+- Define `expected_output` format explicitly
+- Use `context` parameter for task dependencies
+- Set `human_input=True` for critical decisions
+
+### Crew Patterns
+- Start with `Process.sequential` for simpler debugging
+- Use `Process.hierarchical` for complex coordination
+- Enable `verbose=True` during development
+- Test with simple scenarios first
+
+### Flow Patterns
+- Use Pydantic BaseModel for typed state
+- Decorate entry point with `@start()`
+- Use `@listen()` for step dependencies
+- Use `@router()` for conditional branching
+
+## Workshop Phases
+
+### Phase 1: Concept (30 min)
+- Understand Agent/Task/Crew architecture
+- Review process types and memory patterns
+
+### Phase 2: Demo (30 min)
+- Walk through research crew example
+- Understand task dependencies
+
+### Phase 3: Exercise (45 min)
+- Create custom agents
+- Build analyst team crew
+
+### Phase 4: Challenge (30 min)
+- Implement Flow with state management
+- Add conditional routing
+
+### Phase 5: Reflection (15 min)
+- Review best practices
+- Plan next steps
+
+## File Organization
+
+```
+crewai-workshop/
+├── src/
+│   ├── agents/         # Agent definitions
+│   ├── tasks/          # Task definitions
+│   ├── crews/          # Crew configurations
+│   └── flows/          # Flow orchestrations
+├── test/               # Test files
+├── docs/               # Learning guides
+└── .cursor/rules/      # AI coding rules
+```
+
+## Environment Setup
+
+```bash
+# Required environment variables
+OPENAI_API_KEY=your-openai-key
+
+# Optional for web search
+SERPER_API_KEY=your-serper-key
+```
+
+## Useful Commands
+
+| Command | Description |
+|---------|-------------|
+| `pip install -r requirements.txt` | Install dependencies |
+| `python src/crews/research_crew.py` | Run research crew |
+| `python src/flows/research_flow.py` | Run Flow example |
+| `pytest test/ -v` | Run all tests |
+
+## Resources
+
+- [CrewAI Docs](https://docs.crewai.com/)
+- [CrewAI GitHub](https://github.com/joaomdmoura/crewAI)
+- [CrewAI Flows](https://docs.crewai.com/how-to/Flows/)
+
+---
+
+*Part of the Cursor Agent Factory Learning Workshop Ecosystem*
+*Built with Love, Truth, and Beauty*
